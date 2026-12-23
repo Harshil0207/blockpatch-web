@@ -69,6 +69,11 @@ h3,
   clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
 }
 
+/* Tilts content by the same angle as the slanted top edge, so text runs parallel to its band. */
+.marquee-tilt {
+  rotate: calc(atan2(calc(var(--slant) * -1), 100vw));
+}
+
 /* Chunky, toy-like button: a solid lip under the face that the button presses into. */
 .btn-chunky {
   box-shadow: 0 6px 0 0 var(--lip, #0b0a24);

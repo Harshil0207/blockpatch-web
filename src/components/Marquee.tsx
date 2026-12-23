@@ -18,9 +18,11 @@ export function Marquee() {
 
   return (
     <div aria-hidden="true" className="slant-both -mt-12 overflow-hidden bg-block-yellow py-6 text-ink sm:-mt-16">
-      <div className="marquee-track flex w-max">
-        <div className="flex">{run('a')}</div>
-        <div className="flex">{run('b')}</div>
+      <div className="marquee-tilt">
+        <div className="marquee-track flex w-max">
+          <div className="flex">{run('a')}</div>
+          <div className="flex">{run('b')}</div>
+        </div>
       </div>
     </div>
   );
