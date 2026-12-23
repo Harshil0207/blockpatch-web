@@ -1,10 +1,23 @@
+import type { ReactNode } from 'react';
 import { Footer } from './Footer';
 import { SiteNav } from './SiteNav';
 
 export type LegalSection = { heading: string; paragraphs: ReadonlyArray<string> };
 
 /** Shared layout for the privacy policy and terms of use: site header, readable text, and the footer. */
-export function LegalPage({ title, updated, intro, sections }: { title: string; updated: string; intro: string; sections: ReadonlyArray<LegalSection> }) {
+export function LegalPage({
+  title,
+  updated,
+  intro,
+  sections,
+  children,
+}: {
+  title: string;
+  updated: string;
+  intro: string;
+  sections: ReadonlyArray<LegalSection>;
+  children?: ReactNode;
+}) {
   return (
     <>
       <SiteNav />
@@ -24,6 +37,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
             </section>
           ))}
         </div>
+        {children}
       </main>
       <Footer />
     </>

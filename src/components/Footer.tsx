@@ -111,6 +111,8 @@ export function Footer() {
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
             <Link href="/privacy" className="transition-colors duration-500 hover:text-white focus-visible:text-white">Privacy policy</Link>
             <Link href="/terms" className="transition-colors duration-500 hover:text-white focus-visible:text-white">Terms of use</Link>
+            <Link href="/support" className="transition-colors duration-500 hover:text-white focus-visible:text-white">Support</Link>
+            <Link href="/contact" className="transition-colors duration-500 hover:text-white focus-visible:text-white">Contact</Link>
           </nav>
           <Link
             href="/#top"

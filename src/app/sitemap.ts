@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE.url, lastModified, changeFrequency: 'monthly', priority: 1 },
     { url: `${SITE.url}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE.url}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE.url}/support`, lastModified, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE.url}/contact`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     ...GUIDES.map(guide => ({
       url: `${SITE.url}/${guide.slug}`,
       lastModified,
