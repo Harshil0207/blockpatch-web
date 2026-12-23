@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Arcade design system. The block colors are the game's own piece colors and carry the
+ * brand. Each section takes one of them as its identity. Type stays Geist only.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-russo);
+
+  --color-ink: #07061a;
+  --color-night: #0d0b2b;
+  --color-panel: #151240;
+  --color-well: #201c55;
+  --color-edge: #2c2870;
+  --color-muted: #b9b6dd;
+  --color-subtle: #7d7aad;
+
+  --color-block-blue: #3d8bff;
+  --color-block-purple: #9b5cff;
+  --color-block-orange: #ff8a2b;
+  --color-block-green: #33d17a;
+  --color-block-yellow: #ffd23f;
+  --color-block-red: #ff4d5e;
+  --color-block-cyan: #2ec8e6;
+  --color-block-pink: #ff5cb4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --slant: clamp(12px, 2.2vw, 32px);
+}
+
+html {
+  background: #07061a;
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #07061a;
+  color: #ffffff;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Display type: headings and chunky buttons use the arcade face. Body copy stays Geist. */
+h1,
+h2,
+h3,
+.btn-chunky {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 4px;
+}
+
+/* Section edges: angled cuts that hand one color world over to the next. */
+.slant-top {
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+}
+
+.slant-both {
+  clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+
+/* Chunky, toy-like button: a solid lip under the face that the button presses into. */
+.btn-chunky {
+  box-shadow: 0 6px 0 0 var(--lip, #0b0a24);
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.btn-chunky:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 0 var(--lip, #0b0a24);
+}
+
+.btn-chunky:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 0 var(--lip, #0b0a24);
+}
+
+/* Ambient aurora: three slow, blurred color fields. Transform and opacity only. */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.1);
+  }
+}
+
+.aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-slide 32s linear infinite;
+  will-change: transform;
+}
+
+/* Reduced motion: keep every layout, stop the drift and the scrolling band. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.footer-tile {
+  box-shadow: 0 6px 0 0 var(--lip, #0b0a24);
+  animation: tile-bob 3.2s ease-in-out infinite;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.footer-tile:hover {
+  transform: translateY(-8px) rotate(-6deg);
+  box-shadow: 0 12px 0 0 var(--lip, #0b0a24);
+}
+
+/* Custom scrollbar. Chromium and Safari take the ::-webkit-scrollbar parts, which give
+   real hover and active states. Firefox only has the standard properties. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: #ffd23f #07061a;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07061a;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ffd23f;
+  border: 3px solid #07061a;
+  border-radius: 999px;
+  transition: background-color 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #ff5cb4;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: #3d8bff;
+}
+
+::-webkit-scrollbar-corner {
+  background: #07061a;
 }
