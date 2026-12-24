@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { FOOTER, GUIDES, NAV_LINKS, SITE } from '@/content/site';
-import { BrandMark } from './BrandMark';
+import { AndroidLogo } from '@phosphor-icons/react/dist/ssr';
+import { FOOTER, GOOGLE_PLAY_URL, GUIDES, NAV_LINKS, SITE } from '@/content/site';
 import { Reveal } from './Reveal';
 
 const WORDMARK = [
@@ -91,17 +91,19 @@ export function Footer() {
 
           <div className="flex flex-col bg-night p-6 sm:p-8">
             <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-subtle uppercase">
-              <span aria-hidden="true" className="size-2 rounded-full bg-block-yellow" />
-              Official site
+              <span aria-hidden="true" className="size-2 rounded-full bg-block-green" />
+              Get the app
             </p>
             <p className="mt-4 text-pretty text-lg font-medium text-muted">{FOOTER.blurb}</p>
             <a
-              href={SITE.officialUrl}
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
               rel="noopener noreferrer"
-              className="mt-auto inline-flex w-max items-center gap-3 self-start rounded-2xl bg-block-yellow px-4 py-3 text-sm font-bold text-ink transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 focus-visible:-translate-y-0.5 active:translate-y-0.5"
+              className="mt-auto inline-flex w-max items-center gap-3 self-start rounded-2xl bg-block-green px-4 py-3 text-sm font-bold text-ink transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 focus-visible:-translate-y-0.5 active:translate-y-0.5"
             >
-              <BrandMark className="h-5 w-5" />
-              {FOOTER.officialLabel}
+              <AndroidLogo aria-hidden="true" size={20} weight="fill" />
+              Get it on Google Play
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </div>

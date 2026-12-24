@@ -1,10 +1,11 @@
 'use client';
 
 import { useGSAP } from '@gsap/react';
+import { AndroidLogo } from '@phosphor-icons/react/dist/ssr';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef } from 'react';
-import { HERO } from '@/content/site';
+import { GOOGLE_PLAY_URL, HERO } from '@/content/site';
 import { HeroBoard } from '@/components/hero/HeroBoard';
 import { LinkButton } from '@/components/LinkButton';
 
@@ -104,6 +105,17 @@ export function Hero() {
           <div data-hero="ctas" className="mt-8 flex flex-wrap items-center gap-4">
             <LinkButton href={HERO.primaryCta.href} label={HERO.primaryCta.label} tone="yellow" />
             <LinkButton href={HERO.secondaryCta.href} label={HERO.secondaryCta.label} tone="cyan" />
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ ['--lip' as string]: '#1f8f55' }}
+              className="btn-chunky group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-block-green px-3 py-2 text-base font-bold text-ink hover:bg-[#5be59a]"
+            >
+              <AndroidLogo aria-hidden="true" size={20} weight="fill" />
+              <span className="relative">Get it on Google Play</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
           </div>
 
           <ul data-hero="chips" className="mt-10 flex flex-wrap gap-3" aria-label="Highlights">

@@ -5,8 +5,8 @@
 
 export const SITE = {
   name: 'Blockpatch',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://blockpatch-puzzle.lustrousthistle8.chatgpt.site',
-  officialUrl: 'https://blockpatch-puzzle.lustrousthistle8.chatgpt.site',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://blockpatch.multicodegenius.com',
+  officialUrl: 'https://blockpatch.multicodegenius.com',
   title: 'Blockpatch: Block Puzzle Game for Android and iOS',
   description:
     'Fit colorful blocks, clear full rows and columns, and chain combos. Play Classic, Daily, Timed, and Custom block puzzle modes on Android and iOS.',
@@ -31,6 +31,9 @@ export const HERO = {
   primaryCta: { label: 'Explore the four modes', href: '#modes' },
   secondaryCta: { label: 'See how combos score', href: '#combos' },
 } as const;
+
+export const GOOGLE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.multicodegenius.blockpatch';
 
 export const TAGLINE =
   'Every piece has one right place on the board. Find it before the grid fills, then chain the clears that follow.';
